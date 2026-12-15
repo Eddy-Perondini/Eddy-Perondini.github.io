@@ -1,72 +1,299 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eduardo | Portfolio</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #0d1117;
-            color: #e6edf3;
-            margin: 0;
-            padding: 60px 10%;
-        }
-
-        h1 { color: #58a6ff; }
-
-        a {
-            color: #58a6ff;
-            text-decoration: none;
-        }
-
-        .project {
-            background: #161b22;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 10px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eduardo Perondini — Data Science, Machine Learning and Computational Research.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Eduardo Perondini | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #111a2e; --panel2: #151f35; --text: #edf2ff;
+      --muted: #a7b3cc; --accent: #82aaff; --accent2: #8be9c3; --line: rgba(190,205,235,.14);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent2); }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 750; letter-spacing: -.03em; color: var(--text); white-space: nowrap; }
+    .navlinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .navlinks a { color: var(--muted); font-size: .88rem; }
+    .navlinks a:hover { color: var(--text); }
+    .lang { border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+    .hero { padding: 100px 0 76px; display: grid; grid-template-columns: 1fr 220px; gap: 48px; align-items: center; }
+    .eyebrow { color: var(--accent2); font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .16em; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -.065em; margin: 15px 0 20px; }
+    .lead { color: #c5d0e5; font-size: clamp(1.08rem, 2vw, 1.3rem); max-width: 720px; }
+    .hero-note { color: var(--muted); max-width: 700px; }
+    .avatar { width: 190px; aspect-ratio: 1; border-radius: 30px; display: grid; place-items: center; font-size: 3.4rem; font-weight: 800; letter-spacing: -.08em; color: #0b1020; background: linear-gradient(145deg, #82aaff, #8be9c3); box-shadow: 0 20px 70px rgba(90,140,230,.18); justify-self: end; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; color: var(--text); background: var(--panel); font-size: .92rem; }
+    .button.primary { background: var(--accent); color: #08101f; border-color: var(--accent); font-weight: 700; }
+    section { padding: 54px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 28px; }
+    .num { color: var(--accent2); font-size: .8rem; font-weight: 800; letter-spacing: .12em; }
+    h2 { font-size: clamp(1.7rem, 4vw, 2.35rem); letter-spacing: -.045em; margin: 0; }
+    h3 { margin: 0 0 8px; font-size: 1.12rem; letter-spacing: -.02em; }
+    p { margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, var(--panel), rgba(17,26,46,.58)); }
+    .card p:last-child { margin-bottom: 0; }
+    .taglist { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag { font-size: .78rem; color: #c9d6ee; border: 1px solid var(--line); background: rgba(130,170,255,.07); border-radius: 999px; padding: 4px 10px; }
+    .timeline { display: grid; gap: 18px; }
+    .entry { display: grid; grid-template-columns: 175px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .entry:last-child { border-bottom: 0; }
+    .date { color: var(--accent2); font-size: .86rem; font-weight: 700; }
+    .entry ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+    .entry li { margin: 5px 0; }
+    .pub-title { color: var(--text); font-weight: 700; }
+    .project-link { display: inline-block; margin-top: 12px; font-size: .9rem; }
+    .skills { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .skillbox { padding: 18px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+    .skillbox strong { display: block; margin-bottom: 8px; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0 45px; color: var(--muted); font-size: .88rem; }
+    .small { font-size: .88rem; }
+    @media (max-width: 760px) {
+      .navlinks { gap: 10px; } .navlinks a { font-size: .78rem; }
+      .hero { grid-template-columns: 1fr; padding: 70px 0 55px; gap: 28px; }
+      .avatar { width: 120px; border-radius: 22px; justify-self: start; grid-row: 1; font-size: 2.4rem; }
+      .grid, .skills { grid-template-columns: 1fr; }
+      .entry { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(var(--max), calc(100% - 28px)); }
+      nav { align-items: flex-start; padding: 14px 0; }
+      .navlinks { max-width: 235px; justify-content: flex-end; }
+      .navlinks a:nth-child(n+5) { display: none; }
+    }
+  </style>
 </head>
 <body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">EP<span style="color:var(--accent2)">.</span></a>
+    <div class="navlinks">
+      <a href="#about" data-en="About" data-pt="Sobre">About</a>
+      <a href="#research" data-en="Research" data-pt="Pesquisa">Research</a>
+      <a href="#experience" data-en="Experience" data-pt="Experiência">Experience</a>
+      <a href="#publications" data-en="Publications" data-pt="Publicações">Publications</a>
+      <a href="#projects" data-en="Projects" data-pt="Projetos">Projects</a>
+      <a href="#background" data-en="Background" data-pt="Formação">Background</a>
+      <button class="lang" id="langToggle" type="button" aria-label="Change language">PT</button>
+    </div>
+  </nav>
+</header>
 
-    <h1>Eduardo Perondini</h1>
+<main class="wrap">
+  <div class="hero" id="home">
+    <div>
+      <div class="eyebrow" data-en="Computer Science · Data Science · Research" data-pt="Ciência da Computação · Ciência de Dados · Pesquisa">Computer Science · Data Science · Research</div>
+      <h1>Eduardo<br>Perondini<span style="color:var(--accent)">.</span></h1>
+      <p class="lead" data-en="I work with machine learning, data analysis and computational methods to transform complex data into useful knowledge." data-pt="Trabalho com aprendizado de máquina, análise de dados e métodos computacionais para transformar dados complexos em conhecimento útil.">I work with machine learning, data analysis and computational methods to transform complex data into useful knowledge.</p>
+      <p class="hero-note" data-en="Master’s student in Applied Computer Science at São Paulo State University (UNESP), with a background in Medical Physics and research experience in machine learning, computer vision and time-series analysis." data-pt="Mestrando em Ciência da Computação Aplicada na Universidade Estadual Paulista (UNESP), com formação em Física Médica e experiência em pesquisa em aprendizado de máquina, visão computacional e análise de séries temporais.">Master’s student in Applied Computer Science at São Paulo State University (UNESP), with a background in Medical Physics and research experience in machine learning, computer vision and time-series analysis.</p>
+      <div class="actions">
+        <a class="button primary" href="#projects" data-en="Explore my work ↘" data-pt="Conheça meus projetos ↘">Explore my work ↘</a>
+        <a class="button" href="mailto:eduardornonato88@gmail.com" data-en="Get in touch" data-pt="Entre em contato">Get in touch</a>
+        <a class="button" href="https://github.com/Eddy-Perondini" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="avatar" aria-label="Eduardo Perondini initials">EP</div>
+  </div>
 
-    <h2>Data Science | Machine Learning | Research</h2>
+  <section id="about">
+    <div class="section-head"><span class="num">01</span><h2 data-en="About" data-pt="Sobre">About</h2></div>
+    <p class="muted" data-en="My academic path began in Medical Physics and evolved toward computational approaches to problems involving health, biological data and complex systems. Today, my interests include data science, machine learning, computer vision, statistical pattern recognition and predictive modeling." data-pt="Minha trajetória acadêmica começou na Física Médica e evoluiu para abordagens computacionais aplicadas a problemas envolvendo saúde, dados biológicos e sistemas complexos. Atualmente, meus interesses incluem ciência de dados, aprendizado de máquina, visão computacional, reconhecimento estatístico de padrões e modelagem preditiva.">My academic path began in Medical Physics and evolved toward computational approaches to problems involving health, biological data and complex systems. Today, my interests include data science, machine learning, computer vision, statistical pattern recognition and predictive modeling.</p>
+    <div class="taglist">
+      <span class="tag">Machine Learning</span><span class="tag">Data Science</span><span class="tag">Computer Vision</span><span class="tag">Time Series</span><span class="tag">Open Set Recognition</span><span class="tag">Medical Imaging</span>
+    </div>
+  </section>
 
-    <p>
-        Medical Physicist. 
-        Master's student in Computer Science.
-        Interested in Machine Learning, Data Science,
-        Computer Vision and Open Set Recognition.
-    </p>
+  <section id="research">
+    <div class="section-head"><span class="num">02</span><h2 data-en="Research interests" data-pt="Áreas de pesquisa">Research interests</h2></div>
+    <div class="grid">
+      <article class="card">
+        <h3 data-en="Open Set Recognition" data-pt="Open Set Recognition">Open Set Recognition</h3>
+        <p class="muted" data-en="Multiclass recognition and novelty detection, with emphasis on histopathological images and methods for identifying samples from unknown classes." data-pt="Classificação multiclasse e detecção de novidade, com ênfase em imagens histopatológicas e métodos para identificar amostras de classes desconhecidas.">Multiclass recognition and novelty detection, with emphasis on histopathological images and methods for identifying samples from unknown classes.</p>
+        <div class="taglist"><span class="tag">OpenMax</span><span class="tag">CAC</span><span class="tag">EVT</span><span class="tag">CNNs</span><span class="tag">ViTs</span></div>
+      </article>
+      <article class="card">
+        <h3 data-en="Computer Vision & Medical Imaging" data-pt="Visão Computacional e Imagens Médicas">Computer Vision & Medical Imaging</h3>
+        <p class="muted" data-en="Deep learning and image-processing techniques for feature learning, image analysis and computational applications in health." data-pt="Aprendizado profundo e técnicas de processamento de imagens para aprendizado de características, análise de imagens e aplicações computacionais em saúde.">Deep learning and image-processing techniques for feature learning, image analysis and computational applications in health.</p>
+        <div class="taglist"><span class="tag">PyTorch</span><span class="tag">OpenCV</span><span class="tag">Contrastive Learning</span></div>
+      </article>
+      <article class="card">
+        <h3 data-en="Time-Series & Predictive Modeling" data-pt="Séries Temporais e Modelagem Preditiva">Time-Series & Predictive Modeling</h3>
+        <p class="muted" data-en="Neural architectures and statistical methods for sequential data, forecasting and analysis of physiological signals." data-pt="Arquiteturas neurais e métodos estatísticos para dados sequenciais, previsão e análise de sinais fisiológicos.">Neural architectures and statistical methods for sequential data, forecasting and analysis of physiological signals.</p>
+        <div class="taglist"><span class="tag">GRU</span><span class="tag">TensorFlow</span><span class="tag">Forecasting</span></div>
+      </article>
+      <article class="card">
+        <h3 data-en="Data Engineering & Analytics" data-pt="Engenharia e Análise de Dados">Data Engineering & Analytics</h3>
+        <p class="muted" data-en="Data preparation, ETL workflows, feature engineering, exploratory analysis and dashboards to support data-driven research." data-pt="Preparação de dados, fluxos ETL, engenharia de atributos, análise exploratória e dashboards para apoiar pesquisas orientadas por dados.">Data preparation, ETL workflows, feature engineering, exploratory analysis and dashboards to support data-driven research.</p>
+        <div class="taglist"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Pandas</span><span class="tag">Streamlit</span></div>
+      </article>
+    </div>
+  </section>
 
-    <h2>Projects</h2>
+  <section id="experience">
+    <div class="section-head"><span class="num">03</span><h2 data-en="Experience" data-pt="Experiência">Experience</h2></div>
+    <div class="timeline">
+      <article class="entry">
+        <div class="date" data-en="2025 — Present" data-pt="2025 — Atual">2025 — Present</div>
+        <div>
+          <h3 data-en="Master’s Researcher · UNESP" data-pt="Pesquisador de Mestrado · UNESP">Master’s Researcher · UNESP</h3>
+          <p class="muted" data-en="Applied Computer Science · Bauru, Brazil" data-pt="Ciência da Computação Aplicada · Bauru, Brasil">Applied Computer Science · Bauru, Brazil</p>
+          <ul>
+            <li data-en="Developing learning models for open-set scenarios and novelty detection in breast tumor histopathological images." data-pt="Desenvolvimento de modelos de aprendizado para cenários de conjunto aberto e detecção de novidade em imagens histopatológicas de tumores mamários.">Developing learning models for open-set scenarios and novelty detection in breast tumor histopathological images.</li>
+            <li data-en="Working with CNNs, Vision Transformers, contrastive learning, OpenMax, Class Anchor Clustering and Extreme Value Theory." data-pt="Trabalho com CNNs, Vision Transformers, aprendizado contrastivo, OpenMax, Class Anchor Clustering e Teoria dos Valores Extremos.">Working with CNNs, Vision Transformers, contrastive learning, OpenMax, Class Anchor Clustering and Extreme Value Theory.</li>
+            <li data-en="Applying image-processing techniques for preprocessing and feature representation." data-pt="Aplicação de técnicas de processamento de imagens para pré-processamento e representação de características.">Applying image-processing techniques for preprocessing and feature representation.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="date" data-en="Research experience" data-pt="Experiência em pesquisa">Research experience</div>
+        <div>
+          <h3 data-en="Researcher · ICMC/USP" data-pt="Pesquisador · ICMC/USP">Researcher · ICMC/USP</h3>
+          <p class="muted" data-en="Institute of Mathematics and Computer Sciences, University of São Paulo · São Carlos, Brazil" data-pt="Instituto de Ciências Matemáticas e de Computação, Universidade de São Paulo · São Carlos, Brasil">Institute of Mathematics and Computer Sciences, University of São Paulo · São Carlos, Brazil</p>
+          <ul>
+            <li data-en="Developed exploratory data-analysis dashboards and data workflows using Python, Streamlit, Plotly, NumPy and Pandas." data-pt="Desenvolvimento de dashboards de análise exploratória e fluxos de dados com Python, Streamlit, Plotly, NumPy e Pandas.">Developed exploratory data-analysis dashboards and data workflows using Python, Streamlit, Plotly, NumPy and Pandas.</li>
+            <li data-en="Worked with Big Data, Docker, SQL, feature engineering, ETL and time-series alignment techniques such as Dynamic Time Warping." data-pt="Atuação com Big Data, Docker, SQL, engenharia de atributos, ETL e técnicas de alinhamento de séries temporais, como Dynamic Time Warping.">Worked with Big Data, Docker, SQL, feature engineering, ETL and time-series alignment techniques such as Dynamic Time Warping.</li>
+            <li data-en="Contributed to machine-learning research on flight-trajectory prediction using sequential data and GRU models." data-pt="Contribuição para pesquisa em aprendizado de máquina voltada à previsão de trajetórias de voo com dados sequenciais e modelos GRU.">Contributed to machine-learning research on flight-trajectory prediction using sequential data and GRU models.</li>
+          </ul>
+          <p class="small muted" style="margin-top:14px" data-en="Project context: an ICMC-USP / Embrapii initiative with Atech (Embraer Group) focused on AI for more efficient air-traffic management." data-pt="Contexto do projeto: iniciativa do ICMC-USP / Embrapii em parceria com a Atech (grupo Embraer), voltada ao uso de IA para tornar a gestão do tráfego aéreo mais eficiente.">Project context: an ICMC-USP / Embrapii initiative with Atech (Embraer Group) focused on AI for more efficient air-traffic management.</p>
+          <a class="project-link" href="https://cemeai.icmc.usp.br/embrapii/projeto-da-unidade-embrapii-icmc-usp-usa-inteligencia-artificial-para-tornar-o-trafego-aereo-mais-eficiente/" target="_blank" rel="noopener" data-en="Read the ICMC-USP institutional news ↗" data-pt="Leia a notícia institucional do ICMC-USP ↗">Read the ICMC-USP institutional news ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
 
-    <div class="project">
-        <h3>Open Set Recognition</h3>
-        <p>
-            Research on multiclass classification and
-            novelty detection in histopathological images.
-        </p>
+  <section id="publications">
+    <div class="section-head"><span class="num">04</span><h2 data-en="Selected publications" data-pt="Publicações selecionadas">Selected publications</h2></div>
+    <div class="timeline">
+      <article class="entry">
+        <div class="date">CISTI 2026</div>
+        <div>
+          <p class="pub-title">Characterization of Heart Diseases through the Integration of Physiological Signals and Clinical Data</p>
+          <p class="muted" data-en="Research on a data pipeline integrating heterogeneous medical datasets, physiological time-series signals and structured clinical data to support heart-disease diagnosis and risk characterization. Presented at the 21st Iberian Conference on Information Systems and Technologies, Santiago de Compostela, Spain." data-pt="Pesquisa sobre um pipeline de dados que integra bases médicas heterogêneas, sinais fisiológicos em séries temporais e dados clínicos estruturados para apoiar o diagnóstico de doenças cardíacas e a caracterização de risco. Apresentado na 21ª Conferência Ibérica de Sistemas e Tecnologias de Informação, Santiago de Compostela, Espanha.">Research on a data pipeline integrating heterogeneous medical datasets, physiological time-series signals and structured clinical data to support heart-disease diagnosis and risk characterization. Presented at the 21st Iberian Conference on Information Systems and Technologies, Santiago de Compostela, Spain.</p>
+        </div>
+      </article>
+      <article class="entry">
+        <div class="date">BRACIS 2026</div>
+        <div>
+          <p class="pub-title">Comparing Open Set Recognition Approaches for Monitoring Agricultural Crops</p>
+          <p class="muted" data-en="Co-authored work applying Open Set Recognition to novelty detection in Agriculture 4.0 using UAV-based RGB images of corn crops, investigating OpenMax and OpenGAN. Presented at the Brazilian Conference on Intelligent Systems, Cuiabá, Brazil." data-pt="Trabalho em coautoria que aplica Open Set Recognition à detecção de novidade em Agricultura 4.0, utilizando imagens RGB obtidas por VANTs em plantações de milho e investigando OpenMax e OpenGAN. Apresentado no Congresso Brasileiro de Sistemas Inteligentes, Cuiabá, Brasil.">Co-authored work applying Open Set Recognition to novelty detection in Agriculture 4.0 using UAV-based RGB images of corn crops, investigating OpenMax and OpenGAN. Presented at the Brazilian Conference on Intelligent Systems, Cuiabá, Brazil.</p>
+        </div>
+      </article>
+    </div>
+    <p class="small muted" data-en="Publication details are based on the information listed in my CV. Links to the papers can be added when their public records are available." data-pt="As informações das publicações foram baseadas no meu currículo. Os links para os artigos poderão ser adicionados quando seus registros públicos estiverem disponíveis.">Publication details are based on the information listed in my CV. Links to the papers can be added when their public records are available.</p>
+  </section>
+
+
+<section id="projects">
+    <div class="section-head">
+        <span class="num">05</span>
+        <h2 data-en="Personal projects" data-pt="Projetos pessoais">Personal projects</h2>
     </div>
 
-    <div class="project">
-        <h3>Time Series Forecasting</h3>
-        <p>
-            Machine learning approaches for temporal
-            data analysis and forecasting.
-        </p>
+    <div class="grid">
+        <article class="card">
+            <h3>Heart Attack Classification with MLP Network</h3>
+            <p class="muted"
+               data-en="Developed a Multilayer Perceptron from scratch for heart attack classification using clinical data. Implemented L2 regularization, K-Fold cross-validation, and online learning to improve model performance."
+               data-pt="Desenvolvimento de uma rede Multilayer Perceptron do zero para classificação de ataques cardíacos utilizando dados clínicos. Implementação de regularização L2, validação cruzada K-Fold e aprendizado online para melhorar o desempenho do modelo.">
+               Developed a Multilayer Perceptron from scratch for heart attack classification using clinical data. Implemented L2 regularization, K-Fold cross-validation, and online learning to improve model performance.
+            </p>
+        </article>
+
+        <article class="card">
+            <h3>Stellar Classification with SVM OVO</h3>
+            <p class="muted"
+               data-en="Implemented a One-Versus-One Support Vector Machine from scratch to classify stellar objects using a public dataset. Applied data cleaning techniques and outlier handling to improve data quality."
+               data-pt="Implementação do algoritmo Support Vector Machine One-Versus-One do zero para classificação de objetos estelares utilizando um conjunto de dados público. Aplicação de técnicas de limpeza de dados e tratamento de outliers para melhorar a qualidade dos dados.">
+               Implemented a One-Versus-One Support Vector Machine from scratch to classify stellar objects using a public dataset. Applied data cleaning techniques and outlier handling to improve data quality.
+            </p>
+            <a class="project-link"
+               href="https://github.com/Eddy-Perondini/Stellar_classification_SVM_OVO"
+               target="_blank"
+               rel="noopener"
+               data-en="View project on GitHub ↗"
+               data-pt="Visualizar projeto no GitHub ↗">
+               View project on GitHub ↗
+            </a>
+        </article>
+
+        <article class="card">
+            <h3>GRU Model from Scratch for Sequential Data Prediction</h3>
+            <p class="muted"
+               data-en="Developed a Gated Recurrent Unit (GRU) model from scratch using TensorFlow. Designed experiments with simulated data to evaluate the model's ability to forecast future time-series curves based on historical observations."
+               data-pt="Desenvolvimento de um modelo Gated Recurrent Unit (GRU) do zero utilizando TensorFlow. Elaboração de experimentos com dados simulados para avaliar a capacidade do modelo de prever curvas futuras de séries temporais com base em observações históricas.">
+               Developed a Gated Recurrent Unit (GRU) model from scratch using TensorFlow. Designed experiments with simulated data to evaluate the model's ability to forecast future time-series curves based on historical observations.
+            </p>
+            <a class="project-link"
+               href="https://github.com/Eddy-Perondini/GRU-Model"
+               target="_blank"
+               rel="noopener"
+               data-en="View project on GitHub ↗"
+               data-pt="Visualizar projeto no GitHub ↗">
+               View project on GitHub ↗
+            </a>
+        </article>
     </div>
+</section>
 
-    <h2>Contact</h2>
 
-    <p>
-        <a href="https://github.com/Eddy-Perondini">
-            GitHub
-        </a>
-    </p>
+  <section id="background">
+    <div class="section-head"><span class="num">06</span><h2 data-en="Background" data-pt="Formação e competências">Background</h2></div>
+    <div class="timeline">
+      <article class="entry">
+        <div class="date">Aug 2025 — Present</div>
+        <div><h3 data-en="Master’s in Applied Computer Science" data-pt="Mestrado em Ciência da Computação Aplicada">Master’s in Applied Computer Science</h3><p class="muted">São Paulo State University (UNESP) · Bauru, Brazil</p></div>
+      </article>
+      <article class="entry">
+        <div class="date">May 2020 — Jan 2026</div>
+        <div><h3 data-en="Bachelor’s Degree in Medical Physics" data-pt="Bacharelado em Física Médica">Bachelor’s Degree in Medical Physics</h3><p class="muted">São Paulo State University (UNESP) · Botucatu, Brazil</p></div>
+      </article>
+    </div>
+    <div class="skills" style="margin-top:24px">
+      <div class="skillbox"><strong data-en="Programming" data-pt="Programação">Programming</strong><span class="muted">Python</span></div>
+      <div class="skillbox"><strong data-en="Frameworks & Libraries" data-pt="Frameworks e bibliotecas">Frameworks & Libraries</strong><span class="muted">PyTorch · TensorFlow · OpenCV · NumPy · Pandas · Scikit-learn · SciPy · Streamlit</span></div>
+      <div class="skillbox"><strong data-en="Data & Tools" data-pt="Dados e ferramentas">Data & Tools</strong><span class="muted">SQL · Docker · DuckDB · Git · Plotly</span></div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><h3 data-en="Certifications" data-pt="Certificações">Certifications</h3><p class="muted">AI Engineer for Data Scientists Associate · DataCamp · 2026–2028</p></div>
+      <div class="card"><h3 data-en="Languages" data-pt="Idiomas">Languages</h3><p class="muted">English · C1 (EF SET, April 2026)</p></div>
+    </div>
+  </section>
 
+  <section id="contact">
+    <div class="section-head"><span class="num">07</span><h2 data-en="Let’s connect" data-pt="Vamos conversar">Let’s connect</h2></div>
+    <p class="muted" data-en="I’m interested in research collaborations and opportunities involving data science, machine learning, computer vision and predictive modeling." data-pt="Tenho interesse em colaborações de pesquisa e oportunidades envolvendo ciência de dados, aprendizado de máquina, visão computacional e modelagem preditiva.">I’m interested in research collaborations and opportunities involving data science, machine learning, computer vision and predictive modeling.</p>
+    <div class="actions">
+      <a class="button primary" href="mailto:eduardornonato88@gmail.com">Email ↗</a>
+      <a class="button" href="https://github.com/Eddy-Perondini" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="button" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Eduardo Perondini · <span data-en="Built with GitHub Pages" data-pt="Desenvolvido com GitHub Pages">Built with GitHub Pages</span></div></footer>
+
+<script>
+  const toggle = document.getElementById('langToggle');
+  let language = 'en';
+  toggle.addEventListener('click', () => {
+    language = language === 'en' ? 'pt' : 'en';
+    document.documentElement.lang = language === 'en' ? 'en' : 'pt-BR';
+    document.querySelectorAll('[data-en][data-pt]').forEach(el => {
+      el.textContent = el.dataset[language];
+    });
+    toggle.textContent = language === 'en' ? 'PT' : 'EN';
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
