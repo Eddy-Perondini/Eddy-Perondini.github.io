@@ -30,7 +30,24 @@
     h1 { font-size: clamp(2.7rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -.065em; margin: 15px 0 20px; }
     .lead { color: #c5d0e5; font-size: clamp(1.08rem, 2vw, 1.3rem); max-width: 720px; }
     .hero-note { color: var(--muted); max-width: 700px; }
-    .avatar { width: 190px; aspect-ratio: 1; border-radius: 30px; display: grid; place-items: center; font-size: 3.4rem; font-weight: 800; letter-spacing: -.08em; color: #0b1020; background: linear-gradient(145deg, #82aaff, #8be9c3); box-shadow: 0 20px 70px rgba(90,140,230,.18); justify-self: end; }
+    .avatar {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        overflow: hidden;
+        justify-self: center;
+        align-self: center;
+        border: 3px solid rgba(130, 160, 255, 0.35);
+        box-shadow: 0 15px 50px rgba(90, 140, 230, 0.18);
+    }
+
+    .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; color: var(--text); background: var(--panel); font-size: .92rem; }
     .button.primary { background: var(--accent); color: #08101f; border-color: var(--accent); font-weight: 700; }
@@ -71,6 +88,13 @@
       nav { align-items: flex-start; padding: 14px 0; }
       .navlinks { max-width: 235px; justify-content: flex-end; }
       .navlinks a:nth-child(n+5) { display: none; }
+    }
+    @media (max-width: 768px) {
+        .avatar {
+            width: 210px;
+            height: 210px;
+            margin: 0 auto;
+        }
     }
   </style>
 </head>
